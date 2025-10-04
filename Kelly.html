@@ -1,0 +1,212 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyB-CGd1yOYjd0vU-oLBtDpZxov737LNWUM",
+  authDomain: "kelly-12345.firebaseapp.com",
+  projectId: "kelly-12345",
+  storageBucket: "kelly-12345.firebasestorage.app",
+  messagingSenderId: "221531744679",
+  appId: "1:221531744679:web:c74f8cb754d0d5637dae82"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kelly-12345 • KellyTech</title>
+<meta name="description" content="Kelly-12345 — KellyTech: shop, services and secure member area." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://www.gstatic.com https://images.unsplash.com; script-src 'self' https://www.gstatic.com https://www.googleapis.com https://www.gstatic.com/firebasejs; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://images.unsplash.com https://images.*.unsplash.com https://via.placeholder.com;">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;background:linear-gradient(180deg,#f7fbff,#eef6ff);color:#0b2546}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(90deg,#0b61ff,#6f2ce8);color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:10px;background:#fff;color:#0b61ff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 8px 24px rgba(11,97,255,0.16)}
+nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:16px;font-weight:600}
+.hero{position:relative;height:64vh;min-height:360px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center;filter:saturate(110%) contrast(108%) brightness(72%)}
+.hero .overlay{position:relative;z-index:2;padding:28px;max-width:1100px;backdrop-filter: blur(4px)}
+.hero h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px;font-weight:700;text-shadow:0 8px 30px rgba(0,0,0,0.35)}
+.hero p{font-size:clamp(1rem,2vw,1.1rem);opacity:0.95;margin-bottom:16px}
+.btn{padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn-primary{background:#ffcc00;color:#000}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.18)}
+main{padding:28px 18px;width:100%;max-width:1200px;margin:-40px auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,#fff,#ffffff);border-radius:14px;padding:16px;box-shadow:0 8px 28px rgba(13,35,84,0.06);display:flex;flex-direction:column;gap:12px}
+.thumb{width:100%;height:160px;border-radius:10px;object-fit:cover}
+.price{color:#0b61ff;font-weight:700;font-size:1.05rem}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:180px;padding:10px 12px;border-radius:8px;border:1px solid #e2eefc}
+.small{padding:8px 10px;border-radius:8px;border:1px solid #e8f2ff;background:#fff;cursor:pointer}
+.cart-btn{position:fixed;right:18px;bottom:18px;z-index:999;background:#0b61ff;color:white;border-radius:999px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 36px rgba(11,97,255,0.18);cursor:pointer}
+.cart-count{position:absolute;top:-6px;right:-6px;background:#ff3b30;color:white;width:20px;height:20px;font-size:12px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9999;background:rgba(3,10,26,0.5);padding:18px}
+.modal.open{display:flex}
+.modal .box{width:100%;max-width:720px;border-radius:12px;padding:18px;background:#fff}
+.commands{margin-top:18px;background:linear-gradient(180deg,#0b61ff10,#6f2ce810);padding:16px;border-radius:12px}
+.commands input{padding:10px 12px;border-radius:8px;border:1px solid #dceeff;width:70%;max-width:420px}
+footer{margin-top:auto;background:#031026;color:#c9e2ff;padding:18px;text-align:center;font-size:0.95rem;border-top-left-radius:12px;border-top-right-radius:12px}
+.auth-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:10000;background:rgba(2,8,23,0.5)}
+.auth-modal.open{display:flex}
+.auth-card{width:100%;max-width:420px;background:#fff;padding:18px;border-radius:10px;box-shadow:0 14px 40px rgba(2,8,23,0.2)}
+.auth-card input{width:100%;padding:10px;margin:8px 0;border:1px solid #e6eefc;border-radius:6px}
+.auth-row{display:flex;gap:8px}
+.auth-msg{margin-top:10px;font-weight:600}
+@media(max-width:720px){header{padding:12px}.hero{height:56vh}main{margin-top:-30px;padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<div class="logo">K</div>
+<div>
+<div style="font-weight:700">Kelly-12345</div>
+<div style="font-size:0.85rem;opacity:0.9">KellyTech — Shop • Services • Commands</div>
+</div>
+</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#commands">Commands</a>
+<a href="#contact">Contact</a>
+<button id="authOpen" class="btn" style="margin-left:12px;background:#fff;color:#0b61ff;border-radius:10px;padding:8px 12px;font-weight:700">Sign In / Sign Up</button>
+</nav>
+</header>
+<section class="hero" id="home" aria-label="hero">
+<div class="overlay">
+<h1>Kelly-12345 • Welcome to KellyTech</h1>
+<p>Modern tech solutions, curated products, and simple tools — all in one place. Change the hero image anytime.</p>
+<div class="actions" style="display:flex;gap:12px;justify-content:center">
+<button class="btn btn-primary" onclick="scrollToShop()">Shop Now</button>
+<button class="btn btn-outline" onclick="openChangeHeroPrompt()">Change Hero Image</button>
+</div>
+</div>
+</section>
+<main>
+<div class="controls">
+<input id="search" class="search" placeholder="Search products or commands (try 'watch')" oninput="filterProducts()" />
+<button class="small" onclick="sortProducts('popular')">Sort: Popular</button>
+<button class="small" onclick="sortProducts('price-asc')">Price ↑</button>
+<button class="small" onclick="sortProducts('price-desc')">Price ↓</button>
+</div>
+<section id="shop">
+<h2 style="margin-bottom:12px">Featured Products</h2>
+<div id="productGrid" class="grid"></div>
+</section>
+<section id="commands" style="margin-top:22px">
+<h2>Command Console</h2>
+<div class="commands">
+<input id="commandInput" placeholder="Try commands like: help, list, cart, contact" />
+<button class="small" onclick="runCommand()">Run</button>
+<div id="commandOutput" style="margin-top:12px;font-weight:600"></div>
+</div>
+</section>
+</main>
+<div class="cart-btn" title="Open cart" onclick="toggleCart()">🛒<div id="cartCount" class="cart-count" style="display:none">0</div></div>
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+<div class="box">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<strong>Your Cart</strong>
+<button onclick="toggleCart()" class="small">Close</button>
+</div>
+<div id="cartItems"></div>
+<div style="display:flex;justify-content:space-between;margin-top:12px;align-items:center">
+<div style="font-weight:700">Total: <span id="cartTotal">$0.00</span></div>
+<button class="btn btn-primary" onclick="checkout()">Checkout</button>
+</div>
+</div>
+</div>
+<footer id="contact">
+<div style="max-width:1000px;margin:auto">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+<div>
+<div style="font-weight:800">Kelly-12345</div>
+<div style="opacity:0.9">info@kelly-12345.github.io</div>
+</div>
+<div style="text-align:right">
+<div style="font-weight:700">Follow</div>
+<div style="opacity:0.9">Twitter • Instagram • Facebook</div>
+</div>
+</div>
+<div style="margin-top:12px;font-size:0.9rem;opacity:0.85">© <span id="year"></span> Kelly-12345 — KellyTech</div>
+</div>
+</footer>
+<div id="authRoot" class="auth-modal" aria-hidden="true">
+<div class="auth-card" role="dialog" aria-modal="true">
+<h3 id="authTitle">Sign in to Kelly-12345</h3>
+<input id="authEmail" type="email" placeholder="Email address" autocomplete="email" />
+<input id="authPassword" type="password" placeholder="Password (min 8 chars)" autocomplete="current-password" />
+<div class="auth-row" style="margin-top:8px">
+<button id="signInBtn" class="btn" style="background:#0b61ff;color:white">Sign in</button>
+<button id="signUpBtn" class="btn" style="background:#ffcc00;color:#000">Create account</button>
+<button id="googleBtn" class="btn" style="background:#fff;border:1px solid #ddd">Google</button>
+</div>
+<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+<a href="#" id="resetLink" style="font-size:0.95rem">Forgot password?</a>
+<button id="closeAuth" class="btn" style="background:transparent">Close</button>
+</div>
+<div id="authMsg" class="auth-msg" style="color:#d00"></div>
+</div>
+</div>
+<script type="module">
+const firebaseConfig = {
+  /* REPLACE WITH YOUR FIREBASE CONFIG */
+  apiKey: "REPLACE_API_KEY",
+  authDomain: "REPLACE_PROJECT.firebaseapp.com",
+  projectId: "REPLACE_PROJECT",
+  storageBucket: "REPLACE_PROJECT.appspot.com",
+  messagingSenderId: "REPLACE_MESSAGING_ID",
+  appId: "REPLACE_APP_ID"
+};
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const PRODUCTS = [
+  { id:1, title:"Smart Watch", price:59.99, img:"https://images.unsplash.com/photo-1517260912406-62b9ade0d9f4?auto=format&fit=crop&w=800&q=60", popular:9 },
+  { id:2, title:"Wireless Earbuds", price:29.99, img:"https://images.unsplash.com/photo-1585386959984-a415522bc6b8?auto=format&fit=crop&w=800&q=60", popular:8 },
+  { id:3, title:"Bluetooth Speaker", price:39.99, img:"https://images.unsplash.com/photo-1518444028078-3b5288f7d1b1?auto=format&fit=crop&w=800&q=60", popular:7 },
+  { id:4, title:"Portable Charger", price:24.50, img:"https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=60", popular:6 },
+  { id:5, title:"Smart Home Plug", price:19.99, img:"https://images.unsplash.com/photo-1581093448796-8f7b7b5bfb6f?auto=format&fit=crop&w=800&q=60", popular:5 }
+];
+let CART = [];
+const productGrid = document.getElementById('productGrid');
+const cartCountEl = document.getElementById('cartCount');
+const cartItemsEl = document.getElementById('cartItems');
+const cartTotalEl = document.getElementById('cartTotal');
+function formatMoney(n){return '$'+n.toFixed(2)}
+function renderProducts(list=PRODUCTS){productGrid.innerHTML='';list.forEach(p=>{const el=document.createElement('div');el.className='card';el.innerHTML=`<img class="thumb" src="${p.img}" alt="${p.title}"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">${p.title}</div><div class="price">${formatMoney(p.price)}</div></div><div style="display:flex;gap:10px;margin-top:6px"><button class="btn" onclick="viewProduct(${p.id})">View</button><button class="btn" style="background:#0b61ff;color:white" onclick="addToCart(${p.id})">Add to Cart</button></div>`;productGrid.appendChild(el)})}
+function filterProducts(){const q=document.getElementById('search').value.toLowerCase();const filtered=PRODUCTS.filter(p=>p.title.toLowerCase().includes(q));renderProducts(filtered)}
+function sortProducts(mode){let arr=[...PRODUCTS];if(mode==='popular')arr.sort((a,b)=>b.popular-a.popular);if(mode==='price-asc')arr.sort((a,b)=>a.price-b.price);if(mode==='price-desc')arr.sort((a,b)=>b.price-a.price);renderProducts(arr)}
+function viewProduct(id){const p=PRODUCTS.find(x=>x.id===id);alert(p.title+" — "+formatMoney(p.price))}
+function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);const found=CART.find(i=>i.id===id);if(found)found.qty++;else CART.push({...p,qty:1});updateCartUI();showMessage(`${p.title} added to cart`)}
+function updateCartUI(){const count=CART.reduce((s,i)=>s+i.qty,0);if(count>0){cartCountEl.style.display='flex';cartCountEl.innerText=count}else cartCountEl.style.display='none';cartItemsEl.innerHTML=CART.length?CART.map(it=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f4ff"><div>${it.title} × ${it.qty}</div><div>${formatMoney(it.qty*it.price)}</div></div>`).join(''):'<div style="opacity:0.7">Cart empty — add items to buy</div>';const total=CART.reduce((s,i)=>s+i.qty*i.price,0);cartTotalEl.innerText=formatMoney(total)}
+function toggleCart(){document.getElementById('modal').classList.toggle('open');updateCartUI()}
+function checkout(){if(!CART.length){showMessage('Your cart is empty');return}const user = auth.currentUser;if(!user){showMessage('You must sign in to checkout');openAuthModal();return}if(!user.emailVerified){showMessage('Please verify your email before checkout');return}showMessage('Checkout simulated. Integrate a payment gateway to process payments.');CART=[];updateCartUI();toggleCart()}
+function runCommand(){const cmd=document.getElementById('commandInput').value.trim().toLowerCase();const out=document.getElementById('commandOutput');if(!cmd){out.innerText='Type a command (try: help, list, cart, contact)';return}if(cmd==='help'){out.innerText='Commands: help, list, cart, contact, checkout'}else if(cmd==='list'){out.innerText='Products: '+PRODUCTS.map(p=>p.title).join(', ')}else if(cmd==='cart'){out.innerText=CART.length? 'Cart: '+CART.map(i=>i.title+'×'+i.qty).join(', '):'Cart is empty'}else if(cmd==='contact'){out.innerText='Email: info@kelly-12345.github.io'}else if(cmd==='checkout'){checkout();out.innerText='Checkout processed (simulated).'}else{out.innerText=`Unknown command: "${cmd}" — try "help"`}}
+function showMessage(txt){const t=document.createElement('div');t.innerText=txt;t.style.position='fixed';t.style.left='50%';t.style.transform='translateX(-50%)';t.style.bottom='86px';t.style.background='#081a42';t.style.color='#fff';t.style.padding='10px 16px';t.style.borderRadius='8px';t.style.zIndex=9999;t.style.opacity='0';t.style.transition='opacity .2s';document.body.appendChild(t);requestAnimationFrame(()=>t.style.opacity='1');setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),400)},2200)}
+function scrollToShop(){document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function openChangeHeroPrompt(){const url=prompt('Paste a full image URL to use as the hero background.');if(url){const hero=document.querySelector('.hero');hero.style.background=`linear-gradient(180deg, rgba(11,97,255,0.15), rgba(111,44,232,0.15)), url('${url}') center/cover fixed`;showMessage('Hero image updated. To make permanent, replace the URL in the HTML file.')}}document.getElementById('year').innerText=new Date().getFullYear();renderProducts();document.getElementById('commandInput').addEventListener('keypress',function(e){if(e.key==='Enter')runCommand()});
+const authModal=document.getElementById('authRoot');const authEmail=document.getElementById('authEmail');const authPassword=document.getElementById('authPassword');const authMsg=document.getElementById('authMsg');document.getElementById('authOpen').addEventListener('click',()=>openAuthModal());document.getElementById('closeAuth').addEventListener('click',()=>authModal.classList.remove('open'));document.getElementById('resetLink').addEventListener('click',async(e)=>{e.preventDefault();const email=authEmail.value.trim();if(!email){authMsg.style.color='#d00';authMsg.innerText='Type your email to reset password.';return}try{await sendPasswordResetEmail(auth,email);authMsg.style.color='green';authMsg.innerText='Password reset sent — check your email.'}catch(err){authMsg.style.color='#d00';authMsg.innerText='Reset error: '+err.message}});
+document.getElementById('signUpBtn').addEventListener('click',async()=>{const email=authEmail.value.trim(),password=authPassword.value;if(!validatePassword(password)){authMsg.style.color='#d00';authMsg.innerText='Password must be 8+ chars and include a number & letter.';return}try{const userCred=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(userCred.user);await setDoc(doc(db,'users',userCred.user.uid),{email:email,createdAt:Date.now()});authMsg.style.color='green';authMsg.innerText='Account created. Check your email to verify before signing in.'}catch(err){authMsg.style.color='#d00';authMsg.innerText='Signup error: '+err.message}});
+document.getElementById('signInBtn').addEventListener('click',async()=>{const email=authEmail.value.trim(),password=authPassword.value;try{const userCred=await signInWithEmailAndPassword(auth,email,password);if(!userCred.user.emailVerified){authMsg.style.color='orange';authMsg.innerText='Please verify your email — check inbox.';return}authMsg.style.color='green';authMsg.innerText='Signed in — welcome!';authModal.classList.remove('open')}catch(err){authMsg.style.color='#d00';authMsg.innerText='Login error: '+err.message}});
+document.getElementById('googleBtn').addEventListener('click',async()=>{try{const provider=new GoogleAuthProvider();const result=await signInWithPopup(auth,provider);await setDoc(doc(db,result.user.uid),{email:result.user.email,name:result.user.displayName,createdAt:Date.now()},{merge:true});authModal.classList.remove('open')}catch(err){authMsg.style.color='#d00';authMsg.innerText='Google sign-in error: '+err.message}});
+async function signOutUser(){await signOut(auth);showMessage('Signed out.')}window.signOutUser=signOutUser;
+onAuthStateChanged(auth,user=>{if(user){const hdr=document.querySelector('header .brand div:last-child div');if(hdr&&!hdr.innerText.includes('👋'))hdr.innerText=' 👋 '+(user.displayName||user.email.split('@')[0]);}else{}});
+function validatePassword(p){return /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(p)}
+window.openAuthModal=function(){authMsg.innerText='';authEmail.value='';authPassword.value='';authModal.classList.add('open')}
+</script>
+</body>
+</html>
